@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>math · creature allies</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1d3d4b 0%, #10313e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, 'Inter', system-ui, sans-serif;
+            padding: 16px;
+            margin: 0;
+        }
+
+        .magic-math-land {
+            background: rgba(0, 20, 30, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 64px;
+            padding: 24px;
+            box-shadow: 0 30px 50px -10px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .main-panel {
+            background: #f2ede8;
+            border-radius: 48px;
+            padding: 28px 30px;
+            box-shadow: inset 0 2px 10px #bba48e, 0 20px 30px -12px #091e26;
+        }
+
+        h1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #1b3c4b;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+            border-bottom: 3px solid #cfc3b6;
+            padding-bottom: 15px;
+        }
+
+        .title-zone {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .creature-box {
+            background: #ffe1ca;
+            border-radius: 120px;
+            padding: 10px 28px 10px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: inset 0 -3px 0 #c7a68e;
+        }
+
+        .creature-emoji {
+            font-size: 2.4rem;
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
+            transition: transform 0.2s;
+        }
+
+        .creature-name {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #422e21;
+        }
+
+        .level-badge {
+            background: #2f5a6e;
+            color: #ffefd7;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 500;
+            box-shadow: 0 4px 0 #16313d;
+        }
+
+        .challenge-zone {
+            background: #ffffffd9;
+            border-radius: 70px;
+            padding: 25px 20px;
+            margin: 25px 0 20px 0;
+            box-shadow: 0 10px 0 #b8b1a7, 0 20px 30px -15px #746b5f;
+        }
+
+        .expression {
+            font-size: 5.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1b3d4e;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .expression sub {
+            font-size: 2rem;
+            color: #537a8a;
+        }
+
+        .interact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 25px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #userAnswer {
+            background: #f6faff;
+            border: none;
+            border-radius: 70px;
+            padding: 20px 30px;
+            font-size: 2.4rem;
+            font-weight: 500;
+            color: #14313e;
+            text-align: center;
+            flex: 3 1 240px;
+            box-shadow: inset 0 5px 8px #cad2d9, 0 3px 0 #b1b9c2;
+            font-family: inherit;
+        }
+
+        #userAnswer:focus {
+            outline: 4px solid #8fb7d0;
+            background: #ffffff;
+        }
+
+        .action-cluster {
+            display: flex;
+            flex: 2 1 260px;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .primary-btn, .secondary-btn, .special-btn {
+            border: none;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 500;
+            padding: 18px 28px;
+            cursor: pointer;
+            transition: 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 0 #8f929b;
+            font-family: inherit;
+        }
+
+        .primary-btn {
+            background: #285c72;
+            color: white;
+            flex: 2 0 auto;
+        }
+
+        .primary-btn:hover {
+            background: #2f6d87;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #6d7d8b;
+        }
+
+        .primary-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #8f929b;
+        }
+
+        .secondary-btn {
+            background: #d1dadf;
+            color: #1a2d38;
+            box-shadow: 0 6px 0 #9ba7b2;
+        }
+
+        .secondary-btn:hover {
+            background: #dee9f0;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #8896a2;
+        }
+
+        .secondary-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #9ba7b2;
+        }
+
+        .special-btn {
+            background: #f4cfb0;
+            color: #3e2f20;
+            box-shadow: 0 6px 0 #c19f82;
+            padding: 18px 22px;
+        }
+
+        .special-btn:hover {
+            background: #ffddc4;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #ad8d73;
+        }
+
+        .special-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #c19f82;
+        }
+
+        /* creatures section */
+        .creatures-pen {
+            background: #cbd9dbb0;
+            border-radius: 60px;
+            margin: 30px 0 20px 0;
+            padding: 20px 28px;
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: inset 0 1px 10px #b7c2c4;
+        }
+
+        .creature-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fcf4e6;
+            padding: 12px 24px 12px 18px;
+            border-radius: 100px;
+            box-shadow: 0 5px 0 #a4978b;
+            transition: all 0.15s;
+            min-width: 180px;
+        }
+
+        .creature-card.win-glow {
+            background: #f9efc9;
+            box-shadow: 0 0 0 3px #ffe28f, 0 5px 0 #b89f72;
+        }
+
+        .creature-emoji-large {
+            font-size: 2.8rem;
+            line-height: 1;
+            filter: drop-shadow(2px 4px 3px #9c8c7c);
+        }
+
+        .creature-stats {
+            display: flex;
+            flex-direction: column;
+            font-weight: 500;
+        }
+
+        .creature-name {
+            font-size: 1.4rem;
+            color: #1c3a42;
+        }
+
+        .creature-power {
+            display: flex;
+            gap: 10px;
+            font-size: 1rem;
+            color: #444c57;
+        }
+
+        .creature-happiness {
+            font-size: 1.5rem;
+            margin-left: 4px;
+        }
+
+        .campfire {
+            font-size: 2.2rem;
+            padding: 0 10px;
+            filter: drop-shadow(0 4px 2px #ab6f4b);
+        }
+
+        .score-panel {
+            background: #bdcbd3;
+            border-radius: 60px;
+            padding: 16px 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 24px 0 0 0;
+            font-weight: 500;
+            color: #1f3c48;
+            box-shadow: inset 0 2px 6px #7a8d99;
+        }
+
+        .score-item {
+            background: #1f495a;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+        }
+
+        .streak-fire {
+            font-size: 1.7rem;
+            background: #efc791;
+            padding: 8px 24px;
+            border-radius: 40px;
+            color: #351f0b;
+        }
+
+        .message-haven {
+            background: #efdbc9;
+            border-radius: 50px;
+            padding: 18px 26px;
+            margin: 18px 0 8px 0;
+            font-size: 1.5rem;
+            text-align: center;
+            color: #273d49;
+            border: 2px solid #eddac4;
+            transition: background 0.2s;
+            min-height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback-happy {
+            background: #d7f0cf;
+            color: #1f5420;
+        }
+
+        .feedback-sad {
+            background: #fad1d1;
+            color: #a1382b;
+        }
+
+        .operator-selector {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .op-chip {
+            background: #264b58;
+            color: #f0e4d0;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 1.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 4px 0 #10333e;
+        }
+
+        .op-chip.active-op {
+            background: #e5b87b;
+            color: #1b2a2f;
+            box-shadow: 0 4px 0 #a08054;
+            transform: scale(1.02);
+        }
+
+        .op-chip:hover {
+            background: #326977;
+        }
+
+        .footer-notes {
+            text-align: center;
+            color: #accbd9;
+            margin: 20px 0 5px 0;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="magic-math-land">
+        <div class="main-panel">
+            <h1>
+                <div class="title-zone">
+                    <span>🧮 creature math</span>
+                </div>
+                <div class="creature-box">
+                    <span class="creature-emoji" id="randomPetEmoji">🦊</span>
+                    <span class="creature-name" id="randomPetName">foxy</span>
+                </div>
+            </h1>
+
+            <!-- operator quick switch -->
+            <div class="operator-selector" id="operatorStrip">
+                <span class="op-chip" data-op="+">➕</span>
+                <span class="op-chip" data-op="−">➖</span>
+                <span class="op-chip" data-op="×">✖️</span>
+                <span class="op-chip" data-op="÷">➗</span>
+            </div>
+
+            <!-- main math challenge -->
+            <div class="challenge-zone">
+                <div class="expression" id="expression">23 + 17</div>
+                <div class="interact-row">
+                    <input type="number" id="userAnswer" placeholder="answer" value="">
+                    <div class="action-cluster">
+                        <button class="primary-btn" id="checkBtn">✓ check</button>
+                        <button class="secondary-btn" id="newBtn">🔄 new</button>
+                        <button class="special-btn" id="creatureTreatBtn">🍖 treat</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- three fixed creature companions -->
+            <div class="creatures-pen" id="creaturePen">
+                <div class="creature-card" id="creature1">
+                    <span class="creature-emoji-large" id="creatureEmoji1">🦉</span>
+                    <div class="creature-stats">
+                        <span class="creature-name" id="creatureName1">hooter</span>
+                        <span class="creature-power"><span>❤️ <span id="happy1">3</span></span> <span id="creatureAbility1">🔍 +1</span></span>
+                    </div>
+                    <span class="creature-happiness" id="happyEmoji1">😊</span>
+                </div>
+                <div class="creature-card" id="creature2">
+                    <span class="creature-emoji-large" id="creatureEmoji2">🐺</span>
+                    <div class="creature-stats">
+                        <span class="creature-name" id="creatureName2">ember</span>
+                        <span class="creature-power"><span>❤️ <span id="happy2">3</span></span> <span id="creatureAbility2">🔥 streak</span></span>
+                    </div>
+                    <span class="creature-happiness" id="happyEmoji2">😊</span>
+                </div>
+                <div class="creature-card" id="creature3">
+                    <span class="creature-emoji-large" id="creatureEmoji3">🐢</span>
+                    <div class="creature-stats">
+                        <span class="creature-name" id="creatureName3">moss</span>
+                        <span class="creature-power"><span>❤️ <span id="happy3">3</span></span> <span id="creatureAbility3">🛡️ hint</span></span>
+                    </div>
+                    <span class="creature-happiness" id="happyEmoji3">😊</span>
+                </div>
+                <span class="campfire">🏕️</span>
+            </div>
+
+            <!-- score & stats -->
+            <div class="score-panel">
+                <span class="score-item" id="scoreDisplay">0</span>
+                <span class="streak-fire" id="streakDisplay">🔥 0</span>
+                <span id="currentOpDisplay" style="background:#59828f; padding:8px 24px; border-radius:40px; color:white;">➕</span>
+            </div>
+
+            <!-- dynamic message area -->
+            <div class="message-haven" id="messageBox">
+                🐣 welcome little mathematicians!
+            </div>
+            <div class="footer-notes">
+                ✦ correct answers make creatures happy! treat button feeds them ✦
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ----- core math state -----
+            let currentA = 0, currentB = 0, currentOp = '+', correctAnswer = 0;
+            let score = 0, streak = 0;
+
+            // ----- creature happiness & data -----
+            const creatures = [
+                { id: 1, emoji: '🦉', name: 'hooter', happiness: 3, ability: '🔍 +1 score', baseHappy: 3 },
+                { id: 2, emoji: '🐺', name: 'ember',  happiness: 3, ability: '🔥 streak guard', baseHappy: 3 },
+                { id: 3, emoji: '🐢', name: 'moss',   happiness: 3, ability: '🛡️ hint (div)', baseHappy: 3 }
+            ];
+
+            // DOM elements
+            const exprEl = document.getElementById('expression');
+            const userInput = document.getElementById('userAnswer');
+            const checkBtn = document.getElementById('checkBtn');
+            const newBtn = document.getElementById('newBtn');
+            const treatBtn = document.getElementById('creatureTreatBtn');
+            const scoreSpan = document.getElementById('scoreDisplay');
+            const streakSpan = document.getElementById('streakDisplay');
+            const opDisplay = document.getElementById('currentOpDisplay');
+            const messageBox = document.getElementById('messageBox');
+
+            // operator chips
+            const opChips = document.querySelectorAll('.op-chip');
+            const randomPetEmoji = document.getElementById('randomPetEmoji');
+            const randomPetName = document.getElementById('randomPetName');
+
+            // creature display elements
+            const happySpans = [document.getElementById('happy1'), document.getElementById('happy2'), document.getElementById('happy3')];
+            const happyEmojis = [document.getElementById('happyEmoji1'), document.getElementById('happyEmoji2'), document.getElementById('happyEmoji3')];
+            const creatureCards = [document.getElementById('creature1'), document.getElementById('creature2'), document.getElementById('creature3')];
+            const abilitySpans = [document.getElementById('creatureAbility1'), document.getElementById('creatureAbility2'), document.getElementById('creatureAbility3')];
+            const creatureEmojiSpans = [document.getElementById('creatureEmoji1'), document.getElementById('creatureEmoji2'), document.getElementById('creatureEmoji3')];
+            const creatureNameSpans = [document.getElementById('creatureName1'), document.getElementById('creatureName2'), document.getElementById('creatureName3')];
+
+            // floating pet (random creature)
+            const petNames = ['foxy', 'puff', 'mochi', 'bristle', 'wiggle', 'sprout'];
+            const petEmojis = ['🦊', '🐼', '🐨', '🦝', '🐥', '🦔'];
+
+            // ----- helper functions -----
+            function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+            // generate fresh operands based on op
+            function generateOperands(op) {
+                let a, b;
+                switch(op) {
+                    case '+': a = rand(5, 45); b = rand(5, 45); break;
+                    case '−': a = rand(15, 65); b = rand(1, a); break;
+                    case '×': a = rand(2, 12); b = rand(2, 9); break;
+                    case '÷': b = rand(2, 9); const q = rand(2, 12); a = b * q; break;
+                    default: a=10; b=5;
+                }
+                return {a,b};
+            }
+
+            function computeAnswer(a,b,op) {
+                if (op === '+') return a + b;
+                if (op === '−') return a - b;
+                if (op === '×') return a * b;
+                if (op === '÷') return a / b;
+                return 0;
+            }
+
+            function refreshExpr() {
+                exprEl.innerText = `${currentA} ${currentOp} ${currentB}`;
+                correctAnswer = computeAnswer(currentA, currentB, currentOp);
+                opDisplay.innerText = currentOp;
+                // highlight active operator chip
+                opChips.forEach(chip => {
+                    const chipOp = chip.getAttribute('data-op');
+                    if (chipOp === currentOp) chip.classList.add('active-op');
+                    else chip.classList.remove('active-op');
+                });
+            }
+
+            function randomizeProblem() {
+                const {a, b} = generateOperands(currentOp);
+                currentA = a;
+                currentB = b;
+                refreshExpr();
+            }
+
+            // ----- happiness & creatures sync ----
+            function updateAllCreatureUI() {
+                for (let i = 0; i < 3; i++) {
+                    happySpans[i].innerText = creatures[i].happiness;
+                    // emotion emoji
+                    if (creatures[i].happiness >= 5) happyEmojis[i].innerText = '😁';
+                    else if (creatures[i].happiness >= 3) happyEmojis[i].innerText = '😊';
+                    else if (creatures[i].happiness >= 1) happyEmojis[i].innerText = '🙁';
+                    else happyEmojis[i].innerText = '💔';
+
+                    // win-glow if >=5
+                    if (creatures[i].happiness >= 5) creatureCards[i].classList.add('win-glow');
+                    else creatureCards[i].classList.remove('win-glow');
+
+                    // ability text (static)
+                    abilitySpans[i].innerText = creatures[i].ability;
+                    creatureEmojiSpans[i].innerText = creatures[i].emoji;
+                    creatureNameSpans[i].innerText = creatures[i].name;
+                }
+            }
+
+            // increase creature happiness (all by 1 if correct, else decrease by 1 for wrong)
+            function affectCreatures(win) {
+                for (let i = 0; i < 3; i++) {
+                    if (win) {
+                        creatures[i].happiness = Math.min(creatures[i].happiness + 1, 8);
+                    } else {
+                        creatures[i].happiness = Math.max(creatures[i].happiness - 1, 0);
+                    }
+                }
+                updateAllCreatureUI();
+            }
+
+            // give treats (increase all by 1, but limited)
+            function giveTreats() {
+                for (let i = 0; i < 3; i++) {
+                    creatures[i].happiness = Math.min(creatures[i].happiness + 2, 9);
+                }
+                updateAllCreatureUI();
+                setNeutralMessage('🍖 creatures nibble treats & look happier!');
+            }
+
+            // ----- messaging with style ----
+            function setNeutralMessage(txt) {
+                messageBox.innerText = txt;
+                messageBox.classList.remove('feedback-happy', 'feedback-sad');
+            }
+            function setHappyMessage(txt) {
+                messageBox.innerText = txt;
+                messageBox.classList.remove('feedback-sad');
+                messageBox.classList.add('feedback-happy');
+            }
+            function setSadMessage(txt) {
+                messageBox.innerText = txt;
+                messageBox.classList.remove('feedback-happy');
+                messageBox.classList.add('feedback-sad');
+            }
+
+            // ----- score and streak -----
+            function addScore(inc = 1) {
+                score += inc;
+                scoreSpan.innerText = score;
+            }
+            function refreshStreak() { streakSpan.innerText = `🔥 ${streak}`; }
+
+            // ----- pet randomizer (floating creature) -----
+            function randomizePet() {
+                const randIdx = Math.floor(Math.random() * petEmojis.length);
+                randomPetEmoji.innerText = petEmojis[randIdx];
+                randomPetName.innerText = petNames[randIdx];
+            }
+
+            // ----- check answer logic -----
+            function handleCorrect() {
+                streak++;
+                addScore(1);
+                refreshStreak();
+                affectCreatures(true);   // all +1
+                setHappyMessage(`✓ correct!  streak ${streak} · creatures happy 😊`);
+
+                // special ability: hooter (id=0) if happiness>=5 gives +1 extra score
+                if (creatures[0].happiness >= 5) {
+                    addScore(1);
+                    setHappyMessage(`✓ +1 bonus from hooter! total score ${score}`);
+                }
+                // ember (id=1) if happiness>=5 protects streak: we already increment but anyway.
+                if (creatures[1].happiness >= 5) {
+                    // nothing extra, but show a hint
+                    setHappyMessage(`✓ ember's glow protects streak! 🔥`);
+                }
+
+                randomizeProblem();
+                userInput.value = '';
+                userInput.focus();
+                randomizePet(); // just for fun
+            }
+
+            function handleWrong(answer) {
+                streak = 0;
+                refreshStreak();
+                affectCreatures(false);   // all -1
+                setSadMessage(`✗ ${answer} is wrong · creatures sad. try again or use new.`);
+
+                // moss ability (index 2) if happiness >=5: reveal hint for division
+                if (currentOp === '÷' && creatures[2].happiness >= 5) {
+                    setSadMessage(`✗ wrong, but moss whispers: try ${correctAnswer}? (hint)`);
+                }
+                userInput.select();
+            }
+
+            function checkAnswerAction() {
+                const raw = userInput.value.trim();
+                if (raw === '') { setNeutralMessage('🔢 enter a number'); userInput.focus(); return; }
+                const num = Number(raw);
+                if (!Number.isInteger(num)) { setNeutralMessage('integers only ✦'); userInput.select(); return; }
+                if (num === correctAnswer) handleCorrect();
+                else handleWrong(num);
+            }
+
+            // force new problem (same op)
+            function newProblem() {
+                randomizeProblem();
+                userInput.value = '';
+                streak = 0;
+                refreshStreak();
+                setNeutralMessage('new problem · give it a shot!');
+                userInput.focus();
+                randomizePet();
+            }
+
+            // change operator
+            function setOperator(op) {
+                if (op === currentOp) return;
+                currentOp = op;
+                randomizeProblem();
+                userInput.value = '';
+                streak = 0;
+                refreshStreak();
+                setNeutralMessage(`operator changed to ${op} · creatures watch`);
+                userInput.focus();
+                randomizePet();
+            }
+
+            // ----- event listeners -----
+            checkBtn.addEventListener('click', (e) => { e.preventDefault(); checkAnswerAction(); });
+            newBtn.addEventListener('click', (e) => { e.preventDefault(); newProblem(); });
+            treatBtn.addEventListener('click', (e) => { e.preventDefault(); giveTreats(); });
+
+            userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkBtn.click(); } });
+
+            opChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const op = chip.getAttribute('data-op');
+                    setOperator(op);
+                });
+            });
+
+            // init all creatures and state
+            function initGame() {
+                currentOp = '+';
+                const {a,b} = generateOperands('+');
+                currentA = a; currentB = b;
+                refreshExpr();
+                score = 0; streak = 0;
+                scoreSpan.innerText = '0'; refreshStreak();
+                // init creatures happiness from base
+                creatures[0].happiness = 3; creatures[1].happiness = 3; creatures[2].happiness = 3;
+                updateAllCreatureUI();
+                setNeutralMessage('🐣 meet your creature friends! get answers right to make them happy.');
+                userInput.value = '';
+                randomizePet();
+            }
+            initGame();
+        })();
+    </script>
+</body>
+</html>
